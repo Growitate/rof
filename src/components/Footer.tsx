@@ -1,5 +1,7 @@
 import React from 'react';
-import { Instagram } from 'lucide-react';
+import { Instagram, Phone } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 export const Footer: React.FC = () => {
   return (
@@ -10,23 +12,9 @@ export const Footer: React.FC = () => {
           
           {/* Col 1: Brand Info */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl overflow-hidden bg-yellow-400 border-2 border-black flex items-center justify-center p-1 shadow-[3px_3px_0px_#000000]">
-                <img 
-                  src="/assets/logo.png" 
-                  alt="ROF Nutrition Logo" 
-                  className="w-full h-full object-cover rounded-lg"
-                />
-              </div>
-              <div>
-                <span className="font-black text-xl text-white font-heading tracking-wider uppercase block italic">
-                  ROF <span className="text-blue-500">NUTRITION</span>
-                </span>
-                <span className="text-[10px] tracking-widest text-yellow-400 font-black uppercase block -mt-1">
-                  REAL OVER FAKE
-                </span>
-              </div>
-            </div>
+            <BrandLogo 
+              textClassName="[&_span]:text-white [&_span.text-blue-700]:text-yellow-400"
+            />
             <p className="text-xs font-bold text-gray-300 leading-relaxed">
               Premium pre-workout nutrition built for intermediate and advanced athletes who demand clean formulas and real results.
             </p>
@@ -56,20 +44,40 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Col 3: Follow Us */}
+          {/* Col 3: Follow Us & Call */}
           <div className="space-y-3">
             <h4 className="text-xs font-black text-white uppercase tracking-widest font-heading">
-              FOLLOW US
+              CONNECT WITH US
             </h4>
-            <a 
-              href="https://instagram.com/Fitboxx_Nutrition" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-black text-black bg-pink-400 hover:bg-pink-300 px-3.5 py-2 rounded-xl border-2 border-black shadow-[3px_3px_0px_#000000] transition-all"
-            >
-              <Instagram className="w-4 h-4 text-black" />
-              <span>Fitboxx_Nutrition</span>
-            </a>
+            <div className="flex flex-col gap-2">
+              <a 
+                href={SITE_CONFIG.social.instagramRof.url} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-black text-black bg-pink-400 hover:bg-pink-300 px-3.5 py-1.5 rounded-xl border-2 border-black shadow-[2.5px_2.5px_0px_#000000] transition-all w-fit"
+              >
+                <Instagram className="w-4 h-4 text-black" />
+                <span>@{SITE_CONFIG.social.instagramRof.handle}</span>
+              </a>
+
+              <a 
+                href={SITE_CONFIG.social.instagramFitboxx.url} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-black text-black bg-pink-400 hover:bg-pink-300 px-3.5 py-1.5 rounded-xl border-2 border-black shadow-[2.5px_2.5px_0px_#000000] transition-all w-fit"
+              >
+                <Instagram className="w-4 h-4 text-black" />
+                <span>@{SITE_CONFIG.social.instagramFitboxx.handle}</span>
+              </a>
+
+              <a 
+                href={SITE_CONFIG.contact.telLink}
+                className="inline-flex items-center gap-2 text-xs font-black text-white bg-blue-600 hover:bg-blue-500 px-3.5 py-1.5 rounded-xl border-2 border-black shadow-[2.5px_2.5px_0px_#000000] transition-all w-fit"
+              >
+                <Phone className="w-4 h-4 text-yellow-300" />
+                <span>{SITE_CONFIG.contact.phoneDisplay}</span>
+              </a>
+            </div>
           </div>
 
           {/* Col 4: Real Over Fake Stamp */}
@@ -83,15 +91,26 @@ export const Footer: React.FC = () => {
               }}
             />
             <span className="text-[11px] font-black italic tracking-widest text-yellow-400 uppercase mt-2 font-heading">
-              REAL OVER FAKE
+              {SITE_CONFIG.brand.tagline}
             </span>
           </div>
 
         </div>
 
         {/* Bottom Copyright */}
-        <div className="pt-8 border-t border-gray-900 text-center text-xs text-gray-400 font-bold">
+        <div className="pt-8 border-t border-gray-900 text-center text-xs text-gray-400 font-bold flex flex-col sm:flex-row items-center justify-between gap-2">
           <p>© 2025 ROF NUTRITION. All Rights Reserved.</p>
+          <p>
+            Built by{' '}
+            <a 
+              href="https://growitate.com" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-yellow-400 hover:text-yellow-300 transition-colors font-black"
+            >
+              Growitate
+            </a>
+          </p>
         </div>
 
       </div>

@@ -18,8 +18,10 @@ export default {
         }
       },
       fontFamily: {
-        heading: ["'Teko'", "'Anton'", "'Montserrat'", "sans-serif"],
-        body: ["'Inter'", "'Montserrat'", "sans-serif"],
+        heading: ["'Bangers'", "'Russo One'", "'Bebas Neue'", "'Outfit'", "sans-serif"],
+        funky: ["'Bangers'", "cursive", "sans-serif"],
+        russo: ["'Russo One'", "sans-serif"],
+        body: ["'Outfit'", "'Inter'", "sans-serif"],
       }
     },
   },

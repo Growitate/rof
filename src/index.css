@@ -2,15 +2,81 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  *, ::before, ::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #060b18;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Universal button & interactive touch response */
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+  }
+
+  /* Prevent iOS Safari auto-zoom on input focus */
+  @media screen and (max-width: 768px) {
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  /* Smooth iOS touch momentum scrolling */
+  .overflow-y-auto, .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Custom Cross-browser Scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #060b18;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2563eb;
+    border-radius: 4px;
+    border: 2px solid #060b18;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #1d4ed8;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2563eb #060b18;
+  }
+}
+
 @layer utilities {
   .comic-stroke {
-    -webkit-text-stroke: 2.5px #000;
-    paint-order: stroke fill;
+    text-shadow: 2px 2px 0px #000000;
   }
   
   .comic-stroke-sm {
-    -webkit-text-stroke: 1.5px #000;
-    paint-order: stroke fill;
+    text-shadow: 1px 1px 0px #000000;
   }
   
   .text-shadow-hero {
@@ -55,14 +121,38 @@
     border-color: #000000 transparent;
     display: block;
     width: 0;
+    height: 0;
   }
-}
 
-html {
-  scroll-behavior: smooth;
-}
+  @keyframes comicWiggle {
+    0%, 100% { transform: rotate(2deg) scale(1); }
+    50% { transform: rotate(-2deg) scale(1.05); }
+  }
 
-body {
-  overflow-x: hidden;
-  background-color: #060b18;
+  @keyframes comicFloat {
+    0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+    50% { transform: translateY(-5px) rotate(1.5deg); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 4px 4px 0px #000000; }
+    50% { box-shadow: 4px 4px 0px #000000, 0 0 16px rgba(37, 99, 235, 0.5); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .animate-comic-wiggle {
+    animation: comicWiggle 2.6s ease-in-out infinite;
+  }
+
+  .animate-comic-float {
+    animation: comicFloat 3.5s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
 }
